@@ -873,12 +873,22 @@ Description:
   proposal executed November 17
   ([tx](https://stellar.expert/explorer/testnet/tx/57074fb5a6ef490a4329cae446628c480c95d1e1cc59b7ea5886d17c69af6d44)),
   deploying `xoxno` with XOXNO's account as admin, manager, and owner in the root registry
+- Mainnet `xoxno` subregistry deployed and registered December 2
+  ([tx](https://stellar.expert/explorer/public/tx/695d458ec047803c7d0aff844c39205016b6b0334eaff4fd47ff414aa1522eb5)),
+  with the same XOXNO account as admin, manager, and owner; closes
+  https://github.com/stellar-registry/gov/issues/4
+- XOXNO's publish workflow, kept current with stellar-registry/actions releases:
+  - https://github.com/XOXNO/rs-lending-xlm/pull/256, publish to Registry in its own workflow
+  - https://github.com/XOXNO/rs-lending-xlm/pull/284, bump to actions v2.1.1
+  - https://github.com/XOXNO/rs-lending-xlm/pull/295, bump to actions v2.1.2
+- XOXNO's v2.1.0 Wasms published on testnet as `xoxno/<contract>`
 
 **⚠️ Pending:**
 
 - https://github.com/stellar-registry/ui/issues/102 (tracking issue)
-- XOXNO: mainnet `xoxno` subregistry (https://github.com/stellar-registry/gov/issues/4 still open)
-- XOXNO: first release through the new publish workflow (no release cut since it merged)
+- XOXNO's v2.1.0 Wasms on mainnet: 5 of 9 published (`aggregator`, `pool`, `position_nft`,
+  `price_aggregator`, `xoxno-oracle-adapter`); `controller`, `curator`, `defindex_strategy`, and
+  `governance` to follow on a re-run
 - a second partner project
 
 #### ⏳ D2: Help Community Projects Show Registry Info
@@ -1021,25 +1031,33 @@ Description:
 - https://github.com/stellar-registry/indexer/pull/60, `author_name` and `deployer_name` on Wasm,
   contract and `/v1/changes` responses (for https://github.com/stellar-registry/ui/issues/105); live
   on testnet
-- Testnet root and `unverified` registries upgraded to v0.8.0
 - https://github.com/stellar-registry/contracts/issues/76, closed by
   https://github.com/stellar-registry/contracts/pull/80: cap account preauthorization lifetime at ~7
-  days (merged; not yet released)
+  days
+- https://github.com/stellar-registry/contracts/issues/77, closed by
+  https://github.com/stellar-registry/contracts/pull/85: document that the owner, not the named
+  address, controls an account name after registration
+- https://github.com/stellar-registry/indexer/issues/59, closed by
+  https://github.com/stellar-registry/indexer/pull/63: API endpoint for pending preauthorizations
+- [registry-v0.9.0](https://github.com/stellar-registry/contracts/releases/tag/registry-v0.9.0)
+  released December 1 (https://github.com/stellar-registry/contracts/pull/74). On mainnet the root,
+  `unverified`, `oz`, and every subregistry Aha administers upgraded from v0.6.3 to v0.9.0, bringing
+  named accounts to mainnet; on testnet the root, `unverified`, and `oz` are on v0.9.0, the root
+  through a Tansu proposal
+- Indexer `/v1/accounts` API live on mainnet
+- [Pre-SEP discussion](https://github.com/orgs/stellar/discussions/2070), on-chain name resolution
+  for Stellar addresses (for https://github.com/stellar-registry/contracts/issues/61)
 
 **⚠️ Pending:**
 
-- Mainnet: the root registry has no account functions yet (needs the v0.8.0 upgrade), and the
-  indexer's account pipeline and API are not yet deployed there
-- https://github.com/stellar-registry/indexer/issues/59, API endpoint for pending preauthorizations;
-  prereq for the governance form in https://github.com/stellar-registry/ui/issues/106
-  - https://github.com/stellar-registry/indexer/pull/63 (open)
 - https://github.com/stellar-registry/ui/issues/105, display account names wherever accounts appear
   - https://github.com/stellar-registry/ui/pull/120 (draft), names for Wasm authors and contract
     deployers
 - https://github.com/stellar-registry/ui/issues/106, governance form to request a named account
 - https://github.com/stellar-registry/ui/issues/107, partner teams register names for their accounts
 - https://github.com/stellar-registry/indexer/issues/51, account names in Stellar.Expert
-- https://github.com/stellar-registry/contracts/issues/61, SEP for resolving named G-addresses
+- https://github.com/stellar-registry/contracts/issues/61, SEP for resolving named G-addresses:
+  discussion open (above); issue still open
 - https://github.com/stellar-scaffold/cli/issues/613, document named account support: guide merged
   (above); issue still open
 
@@ -1114,8 +1132,10 @@ Description:
 
 **⚠️ Pending:**
 
-- https://github.com/stellar-registry/cli/issues/14: no upstream issues or PRs created yet in
-  https://github.com/stellar/stellar-cli
+- https://github.com/stellar-registry/cli/issues/14: fixed in the Registry CLI itself, with no
+  upstream Stellar CLI change needed
+  - https://github.com/stellar-registry/cli/pull/117 (open), Secure Store and Ledger keys in
+    `deploy`; checked against mainnet with a Secure Store key
 
 #### ⏳ D9: `stellar-registry/actions` maturation & adoption
 
@@ -1161,7 +1181,13 @@ Description:
 - [actions v2.1.0](https://github.com/stellar-registry/actions/releases/tag/v2.1.0):
   https://github.com/stellar-registry/actions/pull/24, `registry-publish-assets` publishes releases
   from repos with their own release pipeline (unversioned `<package>.wasm` assets, package selection,
-  upload + publish-hash for oversized Wasms), which XOXNO's publish workflow pins
+  upload + publish-hash for oversized Wasms)
+- [actions v2.1.1](https://github.com/stellar-registry/actions/releases/tag/v2.1.1):
+  https://github.com/stellar-registry/actions/pull/26, release receipts named per network so testnet
+  and mainnet publishes don't overwrite each other
+- [actions v2.1.2](https://github.com/stellar-registry/actions/releases/tag/v2.1.2):
+  https://github.com/stellar-registry/actions/pull/27, skip a Wasm identical to its latest
+  published version instead of failing; XOXNO pins this release (see D1)
 - Adopted in Registry's own contracts: https://github.com/stellar-registry/contracts/pull/72
 - Partially adopted in Perch: https://github.com/stellar-registry/perch/pull/128 uses the release and
   publish workflows, pinned to a pre-v2.0.0 commit on `main`; repin to a release and contract upgrade
