@@ -1112,7 +1112,7 @@ Description:
 
 - https://github.com/stellar-registry/ui/issues/94: not started
 
-#### ⏳ D8: Fix core `deploy` workflow when using Secure Store
+#### ✅ D8: Fix core `deploy` workflow when using Secure Store
 
 Description:
 
@@ -1130,12 +1130,14 @@ Description:
 > Proof: Issues and PRs _created_ in https://github.com/stellar/stellar-cli, and communications sent
 > to Stellar CLI via our shared Slack channel to attempt to secure a review of these issues & PRs.
 
-**⚠️ Pending:**
+**✅ Complete:**
 
-- https://github.com/stellar-registry/cli/issues/14: fixed in the Registry CLI itself, with no
-  upstream Stellar CLI change needed
-  - https://github.com/stellar-registry/cli/pull/117 (open), Secure Store and Ledger keys in
-    `deploy`; checked against mainnet with a Secure Store key
+- https://github.com/stellar-registry/cli/issues/14, closed by
+  https://github.com/stellar-registry/cli/pull/117: Secure Store and Ledger keys work in `deploy`,
+  checked against mainnet with a Secure Store key (merged December 2; ships in the next release).
+  The fix landed in the Registry CLI itself, so no upstream Stellar CLI issues or PRs were needed
+- The same PR closes https://github.com/stellar-registry/cli/issues/118, `deploy` failing when a
+  constructor requires auth from an address other than the source account
 
 #### ⏳ D9: `stellar-registry/actions` maturation & adoption
 
