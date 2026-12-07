@@ -1024,7 +1024,8 @@ Description:
   https://github.com/stellar-registry/cli/pull/84: `stellar registry account` commands to register,
   resolve, and manage named G- and C-accounts, released in
   [stellar-registry-cli v0.2.0](https://github.com/stellar-registry/cli/releases/tag/stellar-registry-cli-v0.2.0)
-- https://github.com/stellar-scaffold/cli/pull/641, account names added to the Registry guide
+- https://github.com/stellar-scaffold/cli/issues/613, closed by
+  https://github.com/stellar-scaffold/cli/pull/641: account names added to the Registry guide
 - https://github.com/stellar-registry/indexer/pull/56, index named accounts and pending
   preauthorizations, with `/v1/accounts` endpoints including lookup by address; pipeline applied on
   testnet and verified with account events on `unverified`
@@ -1045,21 +1046,20 @@ Description:
   named accounts to mainnet; on testnet the root, `unverified`, and `oz` are on v0.9.0, the root
   through a Tansu proposal
 - Indexer `/v1/accounts` API live on mainnet
-- [Pre-SEP discussion](https://github.com/orgs/stellar/discussions/2070), on-chain name resolution
-  for Stellar addresses (for https://github.com/stellar-registry/contracts/issues/61)
+- https://github.com/stellar-registry/contracts/issues/61, closed with a
+  [pre-SEP discussion](https://github.com/orgs/stellar/discussions/2070) on on-chain name resolution
+  for Stellar addresses
 
 **⚠️ Pending:**
 
 - https://github.com/stellar-registry/ui/issues/105, display account names wherever accounts appear
-  - https://github.com/stellar-registry/ui/pull/120 (draft), names for Wasm authors and contract
-    deployers
+  - https://github.com/stellar-registry/ui/pull/120 (ready for review), names for Wasm authors and
+    contract deployers
 - https://github.com/stellar-registry/ui/issues/106, governance form to request a named account
-- https://github.com/stellar-registry/ui/issues/107, partner teams register names for their accounts
-- https://github.com/stellar-registry/indexer/issues/51, account names in Stellar.Expert
-- https://github.com/stellar-registry/contracts/issues/61, SEP for resolving named G-addresses:
-  discussion open (above); issue still open
-- https://github.com/stellar-scaffold/cli/issues/613, document named account support: guide merged
-  (above); issue still open
+  - https://github.com/stellar-registry/ui/pull/123 (ready for review)
+- https://github.com/stellar-registry/ui/issues/107, partner teams register names for their accounts:
+  not started; no account names registered on mainnet yet
+- https://github.com/stellar-registry/indexer/issues/51, account names in Stellar.Expert: not started
 
 #### ✅ D6: Simplify `import_contract!` testing
 
