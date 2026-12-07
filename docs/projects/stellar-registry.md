@@ -1057,9 +1057,10 @@ Description:
     contract deployers
 - https://github.com/stellar-registry/ui/issues/106, governance form to request a named account
   - https://github.com/stellar-registry/ui/pull/123 (ready for review)
-- https://github.com/stellar-registry/ui/issues/107, partner teams register names for their accounts:
-  not started; no account names registered on mainnet yet
-- https://github.com/stellar-registry/indexer/issues/51, account names in Stellar.Expert: not started
+- https://github.com/stellar-registry/ui/issues/107, partner teams register names for their
+  accounts: not started; no account names registered on mainnet yet
+- https://github.com/stellar-registry/indexer/issues/51, account names in Stellar.Expert: not
+  started
 
 #### ✅ D6: Simplify `import_contract!` testing
 
