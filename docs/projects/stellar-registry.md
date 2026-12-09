@@ -924,8 +924,8 @@ Description:
 **⚠️ Pending:**
 
 - https://github.com/stellar-registry/indexer/issues/50: contract names are live on Stellar.Expert
-  contract pages; Wasm names and versions still show as hashes (including in contract version
-  history), and contract IDs elsewhere (e.g. activity lists) are not yet replaced with names
+  contract pages; Wasm names and versions are not yet shown with Wasm hashes (including in contract
+  version history)
 
 #### ⏳ D3: Developer outreach & education
 
